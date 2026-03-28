@@ -1,0 +1,37 @@
+[
+  {
+    "id": "lluvia",
+    "icon": "🌧️",
+    "tiempo_pct": 30,
+    "costo_extra": 20,
+    "active": false
+  },
+  {
+    "id": "hora_pico_am",
+    "icon": "🌅",
+    "tiempo_pct": 40,
+    "costo_extra": 0,
+    "active": false
+  },
+  {
+    "id": "hora_pico_pm",
+    "icon": "🌆",
+    "tiempo_pct": 45,
+    "costo_extra": 0,
+    "active": false
+  },
+  {
+    "id": "paro",
+    "icon": "⛔",
+    "tiempo_pct": 80,
+    "costo_extra": 50,
+    "active": false
+  },
+  {
+    "id": "feriado",
+    "icon": "🎉",
+    "tiempo_pct": -20,
+    "costo_extra": 0,
+    "active": false
+  }
+]

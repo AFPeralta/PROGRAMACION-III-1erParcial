@@ -1,0 +1,293 @@
+/* ============================================================
+   GuaguaTime RD — main.css
+   Convenciones: variables CSS + BEM ligero
+   ============================================================ */
+
+/* ── 1. Tokens de diseño ── */
+:root {
+  --pri:#002D62; --pri2:#1a4a8a; --sec:#CE1126; --acc:#E8A020;
+  --bg:#F4F6FB;  --srf:#fff;     --srf2:#EDF0F7; --brd:#D1D9E6;
+  --txt:#1A2340; --muted:#5A6A8A;
+  --mn:#002D62;  --me:#C5D0E8;   --ml:#2A3A5A;
+  --sh:0 2px 8px rgba(0,0,0,.08);
+  --sh2:0 4px 18px rgba(0,0,0,.13);
+  --r:8px; --r2:14px; --ease:.18s ease;
+}
+
+/* ── Modo oscuro ── */
+:root.dark {
+  --bg:#0D1424;  --srf:#162037;  --srf2:#1E2D48; --brd:#2A3D5A;
+  --txt:#E8EDF8; --muted:#8A9EC2;
+  --mn:#4A7AD8;  --me:#2A3D5A;   --ml:#A0B4D0;
+}
+
+/* ── Modo ahorro (sin animaciones) ── */
+:root.saver *, :root.saver *::before, :root.saver *::after {
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+}
+
+/* ── 2. Reset base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--txt);
+  min-height: 100vh; display: flex; flex-direction: column; line-height: 1.55;
+}
+
+/* ── 3. Overlay de carga ── */
+#ov {
+  position: fixed; inset: 0; z-index: 999;
+  background: var(--srf);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1rem; font-size: 1.1rem; color: var(--muted);
+}
+/* Se oculta mediante style.display='none' desde app.js */
+
+.spin {
+  width: 42px; height: 42px;
+  border: 4px solid var(--brd);
+  border-top-color: var(--pri);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── 4. Header ── */
+.hdr {
+  background: var(--pri); color: #fff;
+  padding: .8rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .5rem;
+  box-shadow: var(--sh2); position: sticky; top: 0; z-index: 100;
+}
+.hdr__brand { display: flex; align-items: center; gap: .75rem; }
+.hdr__logo  { font-size: 2rem; line-height: 1; }
+.hdr__title { font-size: 1.2rem; font-weight: 700; }
+.hdr__sub   { font-size: .75rem; opacity: .75; }
+.hdr__ctrl  { display: flex; gap: .4rem; }
+
+/* ── 5. Botones ── */
+.btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .4rem .9rem; border: 2px solid transparent;
+  border-radius: var(--r); font-size: .88rem; font-weight: 600;
+  cursor: pointer; transition: background var(--ease), transform var(--ease);
+}
+.btn:active { transform: scale(.97); }
+.btn-pri     { background: var(--pri);   color: #fff; border-color: var(--pri); }
+.btn-pri:hover   { background: var(--pri2); }
+.btn-sec     { background: var(--sec);   color: #fff; }
+.btn-sec:hover   { opacity: .88; }
+.btn-out     { background: transparent; color: var(--pri); border-color: var(--pri); }
+.btn-out:hover   { background: var(--srf2); }
+.btn-ghost   { background: rgba(255,255,255,.13); color: #fff; }
+.btn-ghost:hover { background: rgba(255,255,255,.23); }
+.btn-ghost[aria-pressed="true"] { background: rgba(255,255,255,.3); }
+.btn-danger  { background: var(--sec);   color: #fff; }
+.btn-danger:hover { opacity: .88; }
+.btn-sm  { padding: .2rem .65rem; font-size: .8rem; }
+.btn-lg  { padding: .7rem 1.5rem; font-size: 1rem; }
+.btn-full { width: 100%; justify-content: center; }
+
+/* ── 6. Layout principal ── */
+.main {
+  flex: 1; max-width: 1180px; width: 100%; margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: grid; grid-template-columns: 320px 1fr;
+  gap: 1.5rem; align-items: start;
+}
+.sidebar {
+  display: flex; flex-direction: column; gap: 1rem;
+  position: sticky; top: 72px;
+}
+.content { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* ── 7. Panel ── */
+.panel {
+  background: var(--srf); border: 1px solid var(--brd);
+  border-radius: var(--r2); padding: 1.25rem; box-shadow: var(--sh);
+}
+.panel__title {
+  font-size: .95rem; font-weight: 700; color: var(--pri);
+  margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem;
+}
+
+/* ── 8. Formulario ── */
+.form { display: flex; flex-direction: column; gap: .9rem; }
+.fg   { display: flex; flex-direction: column; gap: .25rem; }
+.fg label {
+  font-size: .8rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.fg select {
+  appearance: none;
+  background: var(--srf2)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235A6A8A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat right 10px center;
+  border: 2px solid var(--brd); border-radius: var(--r);
+  padding: .5rem 2rem .5rem .7rem;
+  font-size: .93rem; color: var(--txt); cursor: pointer;
+  transition: border-color var(--ease);
+}
+.fg select:focus {
+  outline: none; border-color: var(--pri);
+  box-shadow: 0 0 0 3px rgba(0,45,98,.15);
+}
+.ferr { font-size: .8rem; color: var(--sec); min-height: 1.1em; }
+.swap-row { display: flex; justify-content: center; }
+.swap-btn {
+  background: var(--srf2); border: 2px solid var(--brd);
+  border-radius: 50%; width: 34px; height: 34px;
+  cursor: pointer; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--txt); transition: background var(--ease), transform var(--ease);
+}
+.swap-btn:hover { background: var(--brd); transform: rotate(180deg); }
+
+/* ── 9. Chips de condiciones ── */
+#cond-panel { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .3rem .7rem; border: 2px solid var(--brd);
+  border-radius: 999px; cursor: pointer; font-size: .82rem;
+  background: var(--srf2); color: var(--txt); user-select: none;
+  transition: all var(--ease);
+}
+.chip input { display: none; }
+.chip.on { background: var(--pri); color: #fff; border-color: var(--pri); }
+
+/* ── 10. Acordeón de reglas ── */
+.acc { border: 1px solid var(--brd); border-radius: var(--r); overflow: hidden; }
+.acc summary {
+  padding: .65rem 1rem; cursor: pointer; font-weight: 600; font-size: .85rem;
+  background: var(--srf2); list-style: none;
+  display: flex; justify-content: space-between;
+}
+.acc summary::after { content: '▸'; transition: transform var(--ease); }
+details[open] .acc summary::after { transform: rotate(90deg); }
+.acc__body {
+  padding: .75rem 1rem; font-size: .8rem; color: var(--muted);
+  display: flex; flex-direction: column; gap: .4rem; background: var(--srf);
+}
+.crule { display: flex; gap: .4rem; }
+.crule::before { content: '→'; color: var(--pri); font-weight: 700; flex-shrink: 0; }
+
+/* ── 11. Barra de ordenación ── */
+.sec-head {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem;
+}
+.sec-title { font-size: 1rem; font-weight: 700; color: var(--pri); }
+.sort-bar  { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.sort-lbl  {
+  font-size: .78rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.srt {
+  padding: .2rem .65rem; border: 2px solid var(--brd);
+  border-radius: 999px; background: var(--srf2);
+  color: var(--txt); font-size: .78rem; font-weight: 600;
+  cursor: pointer; transition: all var(--ease);
+}
+.srt:hover { border-color: var(--pri); color: var(--pri); }
+.srt.on    { background: var(--pri); color: #fff; border-color: var(--pri); }
+
+/* ── 12. Tarjetas de ruta ── */
+#results-list, #fav-list {
+  display: flex; flex-direction: column; gap: .9rem;
+}
+.card {
+  background: var(--srf); border: 2px solid var(--brd);
+  border-radius: var(--r2); padding: 1rem; cursor: pointer;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+.card:hover   { border-color: var(--pri); box-shadow: var(--sh2); }
+.card:focus   { outline: 3px solid var(--acc); outline-offset: 2px; }
+.card.sel     { border-color: var(--pri); box-shadow: 0 0 0 3px rgba(0,45,98,.18), var(--sh2); }
+
+.card__hdr {
+  display: flex; justify-content: space-between; align-items: baseline;
+  flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem;
+}
+.card__num { font-weight: 700; color: var(--pri); font-size: .85rem; }
+.card__ep  { font-size: .9rem; font-weight: 600; }
+
+.card__stats {
+  display: flex; gap: 1rem; background: var(--srf2);
+  border-radius: var(--r); padding: .6rem .8rem;
+  margin-bottom: .6rem; flex-wrap: wrap;
+}
+.stat    { display: flex; align-items: center; gap: .35rem; }
+.stat__v { font-weight: 700; font-size: .95rem; }
+
+.card__warn { font-size: .78rem; color: var(--acc); font-weight: 600; margin-bottom: .4rem; }
+
+/* Segmentos de ruta */
+.segs {
+  list-style: none; display: flex; flex-direction: column;
+  gap: .4rem; margin-bottom: .7rem; padding-left: .3rem;
+}
+.seg {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: .6rem; align-items: center;
+}
+.seg__badge {
+  grid-column: 1; grid-row: 1;
+  color: #fff; font-size: .7rem; font-weight: 700;
+  padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+}
+.seg__line { grid-column: 2; grid-row: 1; font-size: .8rem; font-weight: 600; }
+.seg__from { grid-column: 2; grid-row: 2; font-size: .75rem; color: var(--muted); }
+.seg__time { grid-column: 3; grid-row: 1/3; font-size: .75rem; color: var(--muted); text-align: right; white-space: nowrap; }
+
+.card__acts { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* ── 13. Mapa ── */
+#map-wrap {
+  background: var(--srf2); border: 1px solid var(--brd);
+  border-radius: var(--r); overflow: hidden;
+}
+.map-leg { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
+.leg-i   { display: flex; align-items: center; gap: .4rem; font-size: .75rem; }
+.leg-dot { width: 11px; height: 11px; border-radius: 50%; }
+
+/* ── 14. Mensaje vacío ── */
+.empty {
+  text-align: center; color: var(--muted);
+  padding: 2.5rem 1rem; font-size: .88rem;
+}
+
+/* ── 15. Footer ── */
+footer {
+  background: var(--srf); border-top: 1px solid var(--brd);
+  text-align: center; padding: .8rem;
+  font-size: .78rem; color: var(--muted);
+}
+
+/* ── 16. Accesibilidad ── */
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.skip-link {
+  position: absolute; left: -9999px; top: .5rem;
+  background: var(--pri); color: #fff;
+  padding: .4rem 1rem; border-radius: var(--r);
+  font-weight: 600; z-index: 9999;
+}
+.skip-link:focus { left: .5rem; }
+
+/* ── 17. Responsive ── */
+@media (max-width: 820px) {
+  .main    { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+}
+@media (max-width: 480px) {
+  .hdr__sub     { display: none; }
+  .main         { padding: .75rem; }
+  .card__stats  { flex-direction: column; gap: .35rem; }
+  .seg          { grid-template-columns: 1fr; }
+  .seg__time    { grid-column: 1; text-align: left; }
+}

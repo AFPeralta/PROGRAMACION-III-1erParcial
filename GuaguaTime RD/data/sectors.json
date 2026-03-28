@@ -1,0 +1,22 @@
+[
+  { "id": "zona_colonial",    "name": "Zona Colonial",          "x": 340, "y": 245 },
+  { "id": "gazcue",           "name": "Gazcue",                 "x": 265, "y": 232 },
+  { "id": "villa_consuelo",   "name": "Villa Consuelo",         "x": 308, "y": 200 },
+  { "id": "bella_vista",      "name": "Bella Vista",            "x": 210, "y": 250 },
+  { "id": "la_feria",         "name": "La Feria",               "x": 185, "y": 285 },
+  { "id": "piantini",         "name": "Piantini",               "x": 198, "y": 188 },
+  { "id": "naco",             "name": "Naco",                   "x": 185, "y": 162 },
+  { "id": "arroyo_hondo",     "name": "Arroyo Hondo",           "x": 138, "y": 138 },
+  { "id": "cristo_rey",       "name": "Cristo Rey",             "x": 158, "y": 208 },
+  { "id": "herrera",          "name": "Herrera",                "x": 88,  "y": 225 },
+  { "id": "los_alcarrizos",   "name": "Los Alcarrizos",         "x": 45,  "y": 225 },
+  { "id": "gualey",           "name": "Gualey",                 "x": 240, "y": 158 },
+  { "id": "capotillo",        "name": "Capotillo",              "x": 278, "y": 138 },
+  { "id": "los_jardines",     "name": "Los Jardines del Norte", "x": 255, "y": 108 },
+  { "id": "villa_mella",      "name": "Villa Mella",            "x": 312, "y": 85  },
+  { "id": "mirador_norte",    "name": "Mirador Norte",          "x": 170, "y": 108 },
+  { "id": "ensanche_ozama",   "name": "Ensanche Ozama",         "x": 368, "y": 178 },
+  { "id": "alma_rosa",        "name": "Alma Rosa",              "x": 405, "y": 158 },
+  { "id": "los_minas",        "name": "Los Minas",              "x": 445, "y": 175 },
+  { "id": "los_cacicazgos",   "name": "Los Cacicazgos",         "x": 118, "y": 178 }
+]

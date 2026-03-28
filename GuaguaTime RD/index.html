@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="GuaguaTime RD - Simulador de rutas y costos del transporte público dominicano"/>
+    <meta name="theme-color" content="#002D62"/>
+    <title>GuaguaTime RD 🚌</title>  
+    
+    <link rel="stylesheet" href="css/main.css"/>
+    <link rel="manifest"   href="manifest.json"/>
+</head>
+
+<body>
+
+<!--== Oberlay de Carga-->
+<div id="ov" role="status" aria-live="polite">
+    <div class="spin" aria-hidden="true"></div>
+        <span>Cargando GuaguaTime RD...</span>
+</div>
+
+<!--HEADER-->
+<header class="hdr" role="banner">
+    <div class="hdr__brand">
+        <span class="hdr__logo" aria-hidden="true">🚌</span>
+        <div>
+            <div class="hdr__title"> GuaguaTime RD</div>
+            <div class="hdr__sub" id="sub">Simulador de rutas y costos del transporte público</div>
+        </div>
+    </div>
+
+    <nav class="hdr__ctrl" aria-label="Controles">
+        <button id="btn-saver" class="btn btn-ghost btn-sm" aria-pressed="false" title="Modo ahorro de datos">📶</button>
+        <button id="btn-dark"  class="btn btn-ghost btn-sm" aria-pressed="false" title="Modo oscuro">🌙</button>
+        <button id="btn-lang"  class="btn btn-ghost btn-sm" aria-label="Cambiar idioma">EN</button>
+    </nav>
+</header>
+
+<!--Main-->
+<main class="main" id="main">
+
+    <!--sideBar-->
+    <aside class="sidebar">
+        
+        
+        <section class="panel" aria-labelledby="lbl-search">
+            <h2 class="panel__title">🔍<span id="lbl-search">Buscar Rutas</span></h2>
+            <form class="form" id="frm" novalidate>
+
+
+                <div class="fg">
+                    <label for="sel-or" id="lbl-or">Origen</label>
+                    <select id="sel-or" required aria-required="true">
+                        <option value="">Seleccione el Origen</option>
+                    </select>
+                </div>
+
+                <div class="swap-row">
+                    <button type="button" class="swap-btn" id="btn-swap"
+                    aria-label="Intercambiar Origen y Destino" title="Intercambiar">⇅</button>
+                </div>
+
+                <div class="fg">
+                    <label for="sel-de" id="lbl-de">Destino</label>
+                    <select id="sel-de" required aria-required="true">
+                        <option value="">Seleccione el Destino</option>
+                    </select>
+                </div>
+
+                <p class="ferr" id="ferr" role="alert" aria-live="assertive"></p>
+
+
+                <button type="submit" class="btn btn-sec btn-lg btn-full" id="btn-search">
+                    🗺️ Buscar Rutas
+                </button>
+            </form>
+        </section>
+        
+        
+        <section class="panel" aria-labelledby="lbl-alerts">
+            <h2 class="panel__title"> <span id="lbl-alerts">Alertas Activas</span></h2>
+            <div id="cond-panel" role="group" aria-label="Condiciones de Tráfico"></div>
+        </section>
+
+        <details class="panel acc">
+            <summary id="lbl-rules">Reglas de Cálculo</summary>
+            <div class="acc__body">
+                <p class="crule" id="r1">Tiempo base = suma de tiempo_min de todos los tramos</p>
+                <p class="crule" id="r2">Por cada condición activa: tiempo = tiempo x (1 + tiempo_pct/100), redondeado al minuto.</p>
+                <p class="crule" id="r3">Costo total = Suma de costos de tramos + suma de costo_extra de condiciones activas.</p>
+                <p class="crule" id="r4">Ranking por defecto: tiempo. Alternativas: costo o transbordos.</p>
+            </div>
+        </details>
+    </aside>
+
+
+    <div class="content">
+
+        <section aria-labelledby="lbl-routes">
+            <div class="sec-head">
+                <h2 class="sec-title" id="lbl-routes">🛣 Rutas Encontradas</h2>
+                <div class="sort-bar" role="group" aria-label="Ordenar resultados">
+                    <span class="sort-lbl" id="lbl-sort">Ordenar Por</span>
+                    <button class="srt on " data-sort="time"        id="srt-time">Tiempo</button>
+                    <button class="srt"     data-sort="cost"       id="srt-cost">Costo</button>
+                    <button class="srt"     data-sort="transfers"    id="srt-tr">Transbordos</button>
+                </div>
+            </div>
+            <div id="results-list" aria-live="polite">
+                <p class="empty">Selecciona un origen y destino para ver rutas disponibles.</p>
+            </div>
+        
+        </section>
+
+        
+        <section class="panel" aria-labelledby="lbl-map">
+            <h2 class="panel__title">🗺<span id="lbl-map">Mapa Esquemático</span></h2>
+            <div id="map-wrap"></div>
+            <div class="map-leg" aria-label="Leyenda del mapa">
+                <span class="leg-i"><span class="leg-dot" style="background: #2196F3;"></span> <span id="lt-guagua">Guagua</span></span>
+                <span class="leg-i"><span class="leg-dot" style="background: #4CAF50;"></span> <span id="lt-concho">Concho</span></span>
+                <span class="leg-i"><span class="leg-dot" style="background: #FF9800;"></span> <span id="lt-carro">Carro Público</span></span>
+                <span class="leg-i"><span class="leg-dot" style="background: #E91E63;"></span> <span id="lt-moto">Motoconcho</span></span>
+            </div>
+        </section>
+
+        <section aria-labelledby="lbl-favs">
+            <div class="sec-head">
+                <h2 class="sec-title" id="lbl-favs">★ Favoritos</h2>
+            </div>
+        </section>
+      
+    </div>      
+</main>
+
+<!--FOOTER-->
+
+<footer role="contentinfo">
+    <p id="lbl-footer">Proyecto académico - Datos Ilustrativos de Santo Domingo, RD</p>
+</footer>
+
+<!--CARGA DE ARCHIVOS-->
+
+        <script src="js/data.js"></script>
+        <script src="js/i18n.js"></script>
+        <script src="js/storage.js"></script>
+        <script src="js/router.js"></script>
+        <script src="js/map.js"></script>
+        <script src="js/ui.js"></script>
+        <script src="js/app.js"></script>
+
+    </body>
+</html>

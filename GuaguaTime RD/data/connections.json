@@ -1,0 +1,452 @@
+[
+  {
+    "id": "c01",
+    "from": "zona_colonial",
+    "to": "gazcue",
+    "transport": "guagua",
+    "line": "OMSA Línea A",
+    "tiempo_min": 12,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c02",
+    "from": "zona_colonial",
+    "to": "villa_consuelo",
+    "transport": "concho",
+    "line": "Concho Ruta 4",
+    "tiempo_min": 8,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c03",
+    "from": "zona_colonial",
+    "to": "capotillo",
+    "transport": "guagua",
+    "line": "OMSA Línea F",
+    "tiempo_min": 22,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c04",
+    "from": "zona_colonial",
+    "to": "ensanche_ozama",
+    "transport": "concho",
+    "line": "Concho Ruta 9",
+    "tiempo_min": 15,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c05",
+    "from": "gazcue",
+    "to": "bella_vista",
+    "transport": "guagua",
+    "line": "OMSA Línea B",
+    "tiempo_min": 10,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c06",
+    "from": "gazcue",
+    "to": "piantini",
+    "transport": "carro_publico",
+    "line": "Carro Cervantes",
+    "tiempo_min": 14,
+    "costo": 60,
+    "bidirectional": true
+  },
+  {
+    "id": "c07",
+    "from": "gazcue",
+    "to": "villa_consuelo",
+    "transport": "motoconcho",
+    "line": "Moto Gazcue",
+    "tiempo_min": 6,
+    "costo": 75,
+    "bidirectional": true
+  },
+  {
+    "id": "c08",
+    "from": "gazcue",
+    "to": "gualey",
+    "transport": "guagua",
+    "line": "OMSA Línea G",
+    "tiempo_min": 12,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c09",
+    "from": "bella_vista",
+    "to": "piantini",
+    "transport": "concho",
+    "line": "Concho Ruta 7",
+    "tiempo_min": 8,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c10",
+    "from": "bella_vista",
+    "to": "la_feria",
+    "transport": "guagua",
+    "line": "OMSA Línea D",
+    "tiempo_min": 12,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c11",
+    "from": "bella_vista",
+    "to": "cristo_rey",
+    "transport": "concho",
+    "line": "Concho Ruta 11",
+    "tiempo_min": 12,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c12",
+    "from": "piantini",
+    "to": "naco",
+    "transport": "carro_publico",
+    "line": "Carro Naco",
+    "tiempo_min": 7,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c13",
+    "from": "piantini",
+    "to": "cristo_rey",
+    "transport": "guagua",
+    "line": "OMSA Línea C",
+    "tiempo_min": 18,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c14",
+    "from": "naco",
+    "to": "arroyo_hondo",
+    "transport": "concho",
+    "line": "Concho Ruta 13",
+    "tiempo_min": 12,
+    "costo": 60,
+    "bidirectional": true
+  },
+  {
+    "id": "c15",
+    "from": "naco",
+    "to": "gualey",
+    "transport": "motoconcho",
+    "line": "Moto Naco-Gualey",
+    "tiempo_min": 10,
+    "costo": 75,
+    "bidirectional": true
+  },
+  {
+    "id": "c16",
+    "from": "naco",
+    "to": "mirador_norte",
+    "transport": "guagua",
+    "line": "OMSA Línea H",
+    "tiempo_min": 15,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c17",
+    "from": "arroyo_hondo",
+    "to": "mirador_norte",
+    "transport": "carro_publico",
+    "line": "Carro Arroyo Hondo",
+    "tiempo_min": 8,
+    "costo": 60,
+    "bidirectional": true
+  },
+  {
+    "id": "c18",
+    "from": "arroyo_hondo",
+    "to": "los_cacicazgos",
+    "transport": "concho",
+    "line": "Concho Cacicazgos",
+    "tiempo_min": 10,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c19",
+    "from": "cristo_rey",
+    "to": "herrera",
+    "transport": "guagua",
+    "line": "OMSA Línea E",
+    "tiempo_min": 20,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c20",
+    "from": "cristo_rey",
+    "to": "la_feria",
+    "transport": "carro_publico",
+    "line": "Carro Cristo Rey",
+    "tiempo_min": 15,
+    "costo": 60,
+    "bidirectional": true
+  },
+  {
+    "id": "c21",
+    "from": "cristo_rey",
+    "to": "los_cacicazgos",
+    "transport": "concho",
+    "line": "Concho Ruta 21",
+    "tiempo_min": 8,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c22",
+    "from": "herrera",
+    "to": "los_alcarrizos",
+    "transport": "guagua",
+    "line": "OMSA Línea I",
+    "tiempo_min": 15,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c23",
+    "from": "herrera",
+    "to": "la_feria",
+    "transport": "carro_publico",
+    "line": "Carro La Feria",
+    "tiempo_min": 18,
+    "costo": 60,
+    "bidirectional": true
+  },
+  {
+    "id": "c24",
+    "from": "gualey",
+    "to": "capotillo",
+    "transport": "concho",
+    "line": "Concho Ruta 15",
+    "tiempo_min": 8,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c25",
+    "from": "gualey",
+    "to": "villa_consuelo",
+    "transport": "motoconcho",
+    "line": "Moto Gualey",
+    "tiempo_min": 8,
+    "costo": 75,
+    "bidirectional": true
+  },
+  {
+    "id": "c26",
+    "from": "capotillo",
+    "to": "los_jardines",
+    "transport": "guagua",
+    "line": "OMSA Línea J",
+    "tiempo_min": 10,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c27",
+    "from": "capotillo",
+    "to": "villa_mella",
+    "transport": "concho",
+    "line": "Concho Ruta 17",
+    "tiempo_min": 20,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c28",
+    "from": "los_jardines",
+    "to": "villa_mella",
+    "transport": "guagua",
+    "line": "OMSA Línea K",
+    "tiempo_min": 15,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c29",
+    "from": "los_jardines",
+    "to": "mirador_norte",
+    "transport": "concho",
+    "line": "Concho Ruta 19",
+    "tiempo_min": 12,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c30",
+    "from": "villa_consuelo",
+    "to": "ensanche_ozama",
+    "transport": "guagua",
+    "line": "OMSA Línea L",
+    "tiempo_min": 15,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c31",
+    "from": "ensanche_ozama",
+    "to": "alma_rosa",
+    "transport": "concho",
+    "line": "Concho Ruta 22",
+    "tiempo_min": 10,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c32",
+    "from": "alma_rosa",
+    "to": "los_minas",
+    "transport": "guagua",
+    "line": "OMSA Línea M",
+    "tiempo_min": 12,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c33",
+    "from": "los_cacicazgos",
+    "to": "herrera",
+    "transport": "guagua",
+    "line": "OMSA Línea N",
+    "tiempo_min": 18,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c34",
+    "from": "mirador_norte",
+    "to": "los_cacicazgos",
+    "transport": "motoconcho",
+    "line": "Moto Mirador",
+    "tiempo_min": 12,
+    "costo": 75,
+    "bidirectional": true
+  },
+  {
+    "id": "c35",
+    "from": "villa_mella",
+    "to": "ensanche_ozama",
+    "transport": "guagua",
+    "line": "OMSA Línea Ñ",
+    "tiempo_min": 25,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c36",
+    "from": "los_alcarrizos",
+    "to": "mirador_norte",
+    "transport": "guagua",
+    "line": "OMSA Línea O",
+    "tiempo_min": 20,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c37",
+    "from": "los_alcarrizos",
+    "to": "cristo_rey",
+    "transport": "guagua",
+    "line": "OMSA Línea P",
+    "tiempo_min": 25,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c38",
+    "from": "herrera",
+    "to": "piantini",
+    "transport": "carro_publico",
+    "line": "Carro Herrera-Piantini",
+    "tiempo_min": 22,
+    "costo": 60,
+    "bidirectional": true
+  },
+  {
+    "id": "c39",
+    "from": "la_feria",
+    "to": "gazcue",
+    "transport": "concho",
+    "line": "Concho Ruta 30",
+    "tiempo_min": 15,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c40",
+    "from": "villa_mella",
+    "to": "gualey",
+    "transport": "guagua",
+    "line": "OMSA Línea Q",
+    "tiempo_min": 28,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c41",
+    "from": "alma_rosa",
+    "to": "villa_mella",
+    "transport": "concho",
+    "line": "Concho Ruta 32",
+    "tiempo_min": 18,
+    "costo": 50,
+    "bidirectional": true
+  },
+  {
+    "id": "c42",
+    "from": "los_minas",
+    "to": "ensanche_ozama",
+    "transport": "motoconcho",
+    "line": "Moto Los Minas",
+    "tiempo_min": 10,
+    "costo": 75,
+    "bidirectional": true
+  },
+  {
+    "id": "c43",
+    "from": "zona_colonial",
+    "to": "los_minas",
+    "transport": "guagua",
+    "line": "OMSA Línea R",
+    "tiempo_min": 30,
+    "costo": 35,
+    "bidirectional": true
+  },
+  {
+    "id": "c44",
+    "from": "piantini",
+    "to": "la_feria",
+    "transport": "carro_publico",
+    "line": "Carro Piantini-Feria",
+    "tiempo_min": 20,
+    "costo": 60,
+    "bidirectional": true
+  },
+  {
+    "id": "c45",
+    "from": "mirador_norte",
+    "to": "capotillo",
+    "transport": "concho",
+    "line": "Concho Ruta 33",
+    "tiempo_min": 15,
+    "costo": 50,
+    "bidirectional": true
+  }
+]
